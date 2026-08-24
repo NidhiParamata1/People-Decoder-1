@@ -1,0 +1,27 @@
+# Environments
+venv/
+ENV/
+env/
+.env
+
+# Python Bytecode & Caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Vector Database Persistence
+chroma_db/
+
+# IDE & OS Files
+.vscode/
+.idea/
+.DS_Store
+*.log
+
+# Databases
+*.db
+*.sqlite3

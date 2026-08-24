@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>People Decoder | Behavior & Interaction Advisor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="animated-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+    
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar glass-panel">
+            <div class="sidebar-header">
+                <img src="https://img.icons8.com/isometric/96/brain.png" alt="Brain Icon" class="logo">
+                <h2>People Decoder</h2>
+                <p class="caption">Social Behavior & Interaction Advisor</p>
+            </div>
+            
+            <hr>
+            
+            <div class="sidebar-section">
+                <h3>⚙️ RAG Configuration</h3>
+                <div class="slider-group">
+                    <label for="top_k">Context Chunks (Top-K): <span id="top_k_val" class="val-badge">4</span></label>
+                    <input type="range" id="top_k" min="1" max="8" value="4">
+                </div>
+                <div class="slider-group">
+                    <label for="temperature">LLM Temperature: <span id="temperature_val" class="val-badge">0.2</span></label>
+                    <input type="range" id="temperature" min="0.0" max="1.0" step="0.1" value="0.2">
+                </div>
+            </div>
+            
+            <hr>
+            
+            <div class="sidebar-section" id="config-info">
+                <h3>🤖 Ollama Models</h3>
+                <p><strong>LLM:</strong> <code id="lbl_llm">Loading...</code></p>
+                <p><strong>Embeddings:</strong> <code id="lbl_embed">Loading...</code></p>
+                <p><strong>Vector Store:</strong> <span id="lbl_vs">Loading...</span></p>
+                <p><strong>Min Relevance Score:</strong> <code id="lbl_score">Loading...</code></p>
+            </div>
+
+            <hr>
+            
+            <div class="sidebar-section">
+                <h3>📊 Knowledge Coverage</h3>
+                <ul class="coverage-list">
+                    <li><span class="icon">👁️</span> Body Language & Micro-expressions</li>
+                    <li><span class="icon">🎯</span> Social Cues & Discomfort Signals</li>
+                    <li><span class="icon">🗣️</span> Tone of Voice & Paralanguage</li>
+                    <li><span class="icon">💡</span> Active Listening & Conflict Frameworks</li>
+                </ul>
+            </div>
+            
+            <div class="sidebar-footer">
+                <button id="btn-reindex" class="btn btn-secondary full-width">🔄 Re-index Vector Database</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header glass-panel">
+                <button id="menu-btn" class="btn-icon" style="background: transparent; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-primary);">☰</button>
+                <div class="header-text" style="flex-grow: 1; padding-left: 1rem;">
+                    <h1 class="main-title">🕵️‍♂️ People <span style="color: var(--accent-color)">Decoder</span></h1>
+                    <p class="subtitle">Decode hidden non-verbal signals, tone of voice, body language, and master social conversation techniques in real-time.</p>
+                </div>
+                <div class="header-actions" style="display: flex; gap: 0.5rem; align-items: center;">
+                    <button id="new-chat-btn-header" class="btn btn-secondary" style="font-size: 0.8rem; padding: 0.5rem 1rem;">✨ New Chat</button>
+                    <button id="history-btn" class="btn-icon" style="background: transparent; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-primary);">💬</button>
+                </div>
+                <div class="badges">
+                    <span class="badge">🧠 LangChain RAG</span>
+                    <span class="badge">📦 ChromaDB Index</span>
+                    <span class="badge">🦙 Ollama Llama 3.2</span>
+                </div>
+            </header>
+
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="chat">💬 Advisor Chat</button>
+                <button class="tab-btn" data-tab="simulator">🧪 Behavior Simulator</button>
+                <button class="tab-btn" data-tab="reference">📚 Knowledge Base</button>
+            </div>
+
+            <div class="tab-content-container">
+                <!-- Chat Tab -->
+                <section id="chat" class="tab-pane active chat-layout">
+                    
+                    <div id="chat-history-container" class="chat-history-container">
+                        <!-- Welcome Message -->
+                        <div class="message ai-message">
+                            <div class="message-content">
+                                <h3>Welcome to the Behavior Advisor</h3>
+                                <p>Ask any question about human behavior, body language, or social interactions.</p>
+                                <div class="presets">
+                                    <p class="preset-title">Quick Scenarios:</p>
+                                    <div class="preset-grid">
+                                        <button class="btn btn-preset" onclick="setQuery('How can I tell if someone is giving me a genuine Duchenne smile or a fake smile?')">😊 Spot Fake vs Real Smile</button>
+                                        <button class="btn btn-preset" onclick="setQuery('What body language signals indicate that someone wants to exit a conversation?')">🚫 Disinterest & Exit Cues</button>
+                                        <button class="btn btn-preset" onclick="setQuery('How do I de-escalate a heated argument using tone of voice and the L.A.S.T. method?')">🔥 De-escalate Conflict</button>
+                                        <button class="btn btn-preset" onclick="setQuery('What non-verbal techniques and vocal pacing can I use to build instant rapport?')">🤝 Build Instant Rapport</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chat-input-area">
+                            <form id="chat-form" class="query-form glass-form">
+                                <input type="text" id="query-input" placeholder="Describe the behavior or situation you observed..." autocomplete="off">
+                                <button type="submit" id="btn-decode" class="btn btn-primary btn-icon" title="Analyze Behavior">
+                                    <svg style="width: 20px; height: 20px; flex-shrink: 0; stroke: white;" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                    </svg>
+                                </button>
+                            </form>
+                    </div>
+                </section>
+
+                <!-- Simulator Tab -->
+                <section id="simulator" class="tab-pane">
+                    <div class="glass-panel premium-card">
+                        <div class="simulator-header">
+                            <div>
+                                <h3>🧪 Interactive Behavioral Cue Decoder</h3>
+                                <p class="caption">Select all physical signals or vocal behaviors you observe in a person to get an instant behavioral diagnosis.</p>
+                            </div>
+                            <div class="sim-counter-container">
+                                <span id="cue-counter" class="val-badge">0 / 14</span>
+                                <div class="progress-bar-bg"><div id="cue-progress" class="progress-bar-fill"></div></div>
+                            </div>
+                        </div>
+                        
+                        <div class="cues-grid mt-1">
+                            <div class="cue-group">
+                                <h4>👁️ Facial & Eye Signals</h4>
+                                <label class="custom-checkbox"><input type="checkbox" name="cues" value="Rapid blinking (>20 blinks per minute)"><span class="checkmark"></span> Rapid blinking (>20 blinks/min)</label>
+                                <label class="custom-checkbox"><input type="checkbox" name="cues" value="Smile without eye wrinkling (fake smile)"><span class="checkmark"></span> Smile without eye wrinkling</label>
+                                <label class="custom-checkbox"><input type="checkbox" name="cues" value="Compressed / pressed thin lips"><span class="checkmark"></span> Compressed / pressed-thin lips</label>
+                                <label class="custom-checkbox"><input type="checkbox" name="cues" value="Eyebrows furrowed downward"><span class="checkmark"></span> Eyebrows furrowed downward</label>
+                                <label class="custom-checkbox"><input type="checkbox" name="cues" value="Dilated pupils"><span class="checkmark"></span> Dilated pupils</label>
+                            </div>
+                            <div class="cue-group">
+                                <h4>🧍 Posture & Body Language</h4>
+                                <label class="custom-checkbox"><input type="checkbox" name="cues" value="Arms tightly crossed over chest"><span class="checkmark"></span> Arms tightly crossed over chest</label>
+                                <label class="custom-checkbox"><input type="checkbox" name="cues" value="Feet pointing angled toward exit door"><span class="checkmark"></span> Feet pointing toward exit</label>
+                                <label class="custom-checkbox"><input type="checkbox" name="cues" value="Steepling fingertips (high steeple)"><span class="checkmark"></span> Steepling fingertips</label>
+                                <label class="custom-checkbox"><input type="checkbox" name="cues" value="Touching or rubbing neck (pacifying gesture)"><span class="checkmark"></span> Touching or rubbing neck</label>
+                                <label class="custom-checkbox"><input type="checkbox" name="cues" value="Leaning forward towards speaker"><span class="checkmark"></span> Leaning forward towards you</label>
+                            </div>
+                            <div class="cue-group">
+                                <h4>🎙️ Tone & Speech Signals</h4>
+                                <label class="custom-checkbox"><input type="checkbox" name="cues" value="Uptalk (rising intonation at statement ends)"><span class="checkmark"></span> Uptalk (ending like questions)</label>
+                                <label class="custom-checkbox"><input type="checkbox" name="cues" value="Rapid speech rate"><span class="checkmark"></span> Rapid speech rate</label>
+                                <label class="custom-checkbox"><input type="checkbox" name="cues" value="Frequent throat clearing"><span class="checkmark"></span> Frequent throat clearing</label>
+                                <label class="custom-checkbox"><input type="checkbox" name="cues" value="Flat, monotone vocal delivery"><span class="checkmark"></span> Flat, monotone delivery</label>
+                            </div>
+                        </div>
+                        
+                        <button id="btn-simulate" class="btn btn-primary full-width mt-1">🧬 Analyze Combination of Cues</button>
+                    </div>
+
+                    <div id="sim-result" class="result-area hidden glass-panel premium-card mt-1">
+                        <!-- Results will be injected here -->
+                    </div>
+                </section>
+
+                <!-- Reference Tab -->
+                <section id="reference" class="tab-pane">
+                    <div class="glass-panel premium-card">
+                        <h3>📚 Browse Social Behavior Knowledge Base</h3>
+                        <p class="caption">Direct access to guidelines stored in the vector database:</p>
+                        
+                        <div id="reference-list" class="accordion-list mt-1">
+                            <p>Loading knowledge base...</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Right Sidebar for History -->
+        <aside class="history-sidebar glass-panel">
+            <div class="sidebar-header">
+                <h2>Chat History</h2>
+            </div>
+            <hr>
+            <button id="new-chat-btn" class="btn btn-primary full-width mt-1 mb-1">✨ Start New Chat</button>
+            <div id="session-list" class="session-list mt-1">
+                <!-- Sessions populated via JS -->
+            </div>
+        </aside>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

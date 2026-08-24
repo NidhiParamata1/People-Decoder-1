@@ -1,0 +1,14 @@
+﻿python.exe : 2026-08-14 13:51:25.855 Uvicorn server started on :::8501
+At line:1 char:1
++ & "C:\Users\NidhiParamata\AppData\Local\Programs\Python\Python314\pyt ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (2026-08-14 13:5...rted on :::8501:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+  You can now view your Streamlit app in your browser.
+
+  Local URL: http://localhost:8501
+  Network URL: http://10.107.110.231:8501
+  External URL: http://49.249.14.58:8501
+

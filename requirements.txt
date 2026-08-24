@@ -1,0 +1,26 @@
+# People Decoder - Requirements File
+
+# Web Framework
+fastapi>=0.109.0
+uvicorn>=0.27.0
+python-multipart>=0.0.9
+
+# LangChain RAG & LLM Orchestration
+langchain>=0.1.0
+langchain-core>=0.1.10
+langchain-ollama>=0.0.1
+langchain-chroma>=0.1.0
+
+# Vector Store & AI Integrations
+chromadb>=0.4.22
+ollama>=0.1.0
+
+# Data Processing & Utilities
+pandas>=2.0.0
+pydantic>=2.0.0
+python-dotenv>=1.0.0
+pytest>=8.0.0
+
+# Added for Groq API & Local Embeddings
+langchain-groq>=0.1.0
+langchain-huggingface>=0.0.3
